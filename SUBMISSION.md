@@ -1,7 +1,7 @@
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
 **Candidate Name:** Manvi Sharma
 **Institution & Roll Identifier:** VIT Bhopal University | 23BAI10777
-**GitHub Repository Link:** https://github.com/<your-username>/yubi-challenge-manvi
+**GitHub Repository Link:**https://github.com/Manvisharma-19/Yubi-Challenge-Manvi.git
 **Target Commit Hash:** <fill in after the final push: `git rev-parse HEAD`>
 
 ## 1. Problem Definition
