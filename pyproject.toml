@@ -1,0 +1,11 @@
+[project]
+name = "bondengine"
+version = "1.0.0"
+description = "Deterministic, high-precision fixed-rate bond pricing engine"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

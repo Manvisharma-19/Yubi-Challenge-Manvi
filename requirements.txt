@@ -1,0 +1,9 @@
+# Runtime: the engine uses only the Python standard library.
+# Test dependencies, pinned exactly (including transitive ones) for reproducible builds:
+pytest==8.3.3
+hypothesis==6.112.1
+attrs==26.1.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+sortedcontainers==2.4.0
