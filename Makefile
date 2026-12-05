@@ -1,6 +1,6 @@
 IMAGE := yubi-bond-engine
 
-.PHONY: run test bench local-run local-test clean
+.PHONY: run test bench local-run local-test web clean
 
 ## One command: build the container (runs all tests) and run end to end on sample data
 run:
@@ -23,6 +23,10 @@ local-run:
 
 local-test:
 	python -m pytest
+
+## Web UI on http://localhost:8501 (needs: pip install -r app/requirements.txt)
+web:
+	streamlit run app/streamlit_app.py
 
 clean:
 	rm -rf output .pytest_cache .hypothesis
