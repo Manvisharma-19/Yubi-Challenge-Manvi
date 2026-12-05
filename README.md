@@ -1,12 +1,12 @@
 <div align="center">
 
-# 📈 High-Precision Bond Pricing Engine
+# High-Precision Bond Pricing Engine
 
 **Yubi Engineering Campus Challenge · Problem 1**
 
 A deterministic, fully tested engine that turns bond term sheets and market quotes into exact prices, yields and risk numbers, with every market convention handled correctly.
 
-🌐 **Live Demo:** https://yubi-challenge-manvi.onrender.com
+**Live Demo:** https://yubi-challenge-manvi.onrender.com
 
 **Manvi Sharma** · VIT Bhopal University · 23BAI10777
 
@@ -14,7 +14,7 @@ A deterministic, fully tested engine that turns bond term sheets and market quot
 
 ---
 
-## ⚡ Quick Start: one command
+## Quick Start: one command
 
 ```bash
 make run
@@ -22,9 +22,9 @@ make run
 
 That single command:
 
-1. 🐳 builds the Docker image, with every dependency pinned to an exact version
-2. 🧪 **runs all 104 tests during the build**, so the image only exists if every test passes
-3. 🚀 prices the sample bonds end to end, runs the demand analysis and a 20,000-quote benchmark
+1. builds the Docker image, with every dependency pinned to an exact version
+2. **runs all 104 tests during the build**, so the image only exists if every test passes
+3. prices the sample bonds end to end, runs the demand analysis and a 20,000-quote benchmark
 
 **Total time: about 10 seconds** once the base image is downloaded (the limit is 3 minutes).
 
@@ -64,23 +64,23 @@ The three `ERROR` rows are bad inputs, placed in the sample on purpose: a bad ro
 
 ---
 
-## ✨ Highlights
+## Highlights
 
-| | Feature | Details |
-|---|---|---|
-| 📅 | **6 day-count conventions** | 30/360, 30E/360, ACT/360, ACT/365F, ACT/ACT-ISDA, ACT/ACT-ICMA |
-| 🗓️ | **Real coupon schedules** | built backwards from maturity, end-of-month rule, short front stubs, holiday calendars, 4 business-day conventions |
-| 💰 | **Price ⇄ yield** | clean / dirty price, accrued interest; Newton solver with a guaranteed bisection fallback; negative yields supported |
-| 📊 | **Risk analytics** | Macaulay & modified duration, convexity, DV01, all checked against finite differences |
-| 📈 | **Market data** | zero-curve pricing and Z-spread solving |
-| 🛒 | **Price elasticity of demand** | fitted from trade prints; estimates the price at which a larger sale clears |
-| 🔁 | **Deterministic** | same input → bit-identical output, even across parallel workers (verified by SHA-256) |
-| 🛡️ | **Never crashes on bad data** | every invalid row is rejected with a reason; the rest of the batch continues |
-| 🌐 | **Web UI** | interactive calculator, CSV batch pricing and demand explorer, [live on Render](https://yubi-challenge-manvi.onrender.com) |
+| Feature | Details |
+|---|---|
+| **6 day-count conventions** | 30/360, 30E/360, ACT/360, ACT/365F, ACT/ACT-ISDA, ACT/ACT-ICMA |
+| **Real coupon schedules** | built backwards from maturity, end-of-month rule, short front stubs, holiday calendars, 4 business-day conventions |
+| **Price ⇄ yield** | clean / dirty price, accrued interest; Newton solver with a guaranteed bisection fallback; negative yields supported |
+| **Risk analytics** | Macaulay & modified duration, convexity, DV01, all checked against finite differences |
+| **Market data** | zero-curve pricing and Z-spread solving |
+| **Price elasticity of demand** | fitted from trade prints; estimates the price at which a larger sale clears |
+| **Deterministic** | same input → bit-identical output, even across parallel workers (verified by SHA-256) |
+| **Never crashes on bad data** | every invalid row is rejected with a reason; the rest of the batch continues |
+| **Web UI** | interactive calculator, CSV batch pricing and demand explorer, [live on Render](https://yubi-challenge-manvi.onrender.com) |
 
 ---
 
-## 🌐 Web Interface
+## Web Interface
 
 **Live:** https://yubi-challenge-manvi.onrender.com
 *(free hosting: the first load can take ~1 minute while the server wakes up)*
@@ -102,7 +102,7 @@ The web app is only a user interface over the same engine. The graded command is
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 data/bonds.csv ─┐
@@ -138,20 +138,20 @@ data/trades.csv ─► demand.estimate_elasticity ─► clearing price and yiel
 
 ---
 
-## 🧪 Testing & Invariants
+## Testing & Invariants
 
 **104 automated tests**, including **property-based tests** (Hypothesis) that generate hundreds of random bonds on every run, with random conventions, stubs, leap years, month-ends and yields from −2% to 40%. They were stress-tested on **35,000 random bonds with zero failures**.
 
 **Guaranteed invariants:**
 
-- ✅ `dirty price = clean price + accrued interest`
-- ✅ price → yield → price round trip within 1e-9
-- ✅ price strictly decreases as yield rises
-- ✅ `0 ≤ accrued interest ≤ current coupon`
-- ✅ Macaulay duration ≤ time to maturity
-- ✅ DV01 > 0 and convexity > 0
-- ✅ coupon schedule is contiguous and ends exactly at maturity
-- ✅ parallel output is bit-identical to serial output
+- `dirty price = clean price + accrued interest`
+- price → yield → price round trip within 1e-9
+- price strictly decreases as yield rises
+- `0 ≤ accrued interest ≤ current coupon`
+- Macaulay duration ≤ time to maturity
+- DV01 > 0 and convexity > 0
+- coupon schedule is contiguous and ends exactly at maturity
+- parallel output is bit-identical to serial output
 
 **Oracle tests** compare results against independent closed-form formulas and published reference values (the ISDA ACT/ACT worked example; the textbook value of 92.5613 for a 10-year 5% bond at a 6% yield).
 
@@ -162,7 +162,7 @@ make local-test   # without Docker
 
 ---
 
-## 🚀 Performance
+## Performance
 
 Measured on a Lenovo laptop (Docker Desktop, Python 3.12.7), 20,000 seeded synthetic quotes mixing all conventions and quote types:
 
@@ -181,7 +181,7 @@ make bench        # 100,000-quote benchmark
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── src/bondengine/
@@ -206,12 +206,12 @@ make bench        # 100,000-quote benchmark
 
 ---
 
-## 📥 Input Format
+## Input Format
 
 `data/bonds.csv`:
 
 | Column | Example | Notes |
-|---|---|---|
+|---|---|
 | `bond_id` | GSEC2033 | |
 | `issue_date`, `maturity_date`, `settlement_date` | 2023-08-14 | ISO dates |
 | `coupon_rate` | 0.0718 | decimal, not percent (7.18 is rejected) |
@@ -229,7 +229,7 @@ docker run --rm -v "$PWD/data:/app/data" -v "$PWD/output:/app/output" yubi-bond-
 
 ---
 
-## 🧠 Design Decisions
+## Design Decisions
 
 | Decision | Why |
 |---|---|
