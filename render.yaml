@@ -1,0 +1,13 @@
+# Render Blueprint: deploys the web UI (app/streamlit_app.py).
+# This does not touch the Dockerfile, so `make run` keeps working exactly as before.
+services:
+  - type: web
+    name: manvi-bond-engine
+    runtime: python
+    plan: free
+    buildCommand: pip install -r app/requirements.txt
+    startCommand: streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
